@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import PageTransition from '../components/PageTransition';
+import { siteConfig } from '../config/siteConfig';
 
 export default function About() {
   const containerRef = useRef(null);
@@ -30,20 +31,22 @@ export default function About() {
             className="mb-32"
           >
             <h1 className="text-[8vw] md:text-[6vw] font-display text-gold-500 font-black leading-[0.8] mix-blend-screen text-glow-gold">
-              NOT JUST A RESTAURANT.<br/>
-              <span className="text-transparent" style={{ WebkitTextStroke: '2px #cfa45a' }}>A CULINARY REVOLUTION.</span>
+              {siteConfig.brand.about?.headline || 'NOT JUST A RESTAURANT.'}<br/>
+              <span className="text-transparent" style={{ WebkitTextStroke: '2px #cfa45a' }}>
+                {siteConfig.brand.about?.headlineHighlight || 'A CULINARY REVOLUTION.'}
+              </span>
             </h1>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-20">
             <motion.div style={{ y: y2 }} className="text-xl md:text-3xl font-sans font-bold text-gray-200 leading-tight uppercase tracking-widest p-10 border-4 border-gold-500 bg-black/95 shadow-[15px_15px_0px_#cfa45a]">
-              <p className="mb-10">We rebel against the ordinary. Located in the heart of Chhatina, Tehatta, Dolphin Hotel shatters the mold of traditional dining.</p>
-              <p>We blend ancient Indian culinary secrets with aggressive, modern execution. Every dish is a statement.</p>
+              <p className="mb-10">{siteConfig.brand.about?.storyParagraph1}</p>
+              <p>{siteConfig.brand.about?.storyParagraph2}</p>
             </motion.div>
 
             <motion.div style={{ rotate }} className="relative aspect-square w-full">
               <img 
-                src="/assets/interior_1.jpg" 
+                src={siteConfig.visuals?.aboutImage || '/assets/interior_1.jpg'} 
                 alt="Interior" 
                 className="w-full h-full object-cover grayscale contrast-150 hover:grayscale-0 transition-all duration-700 shadow-[20px_20px_0px_#cfa45a]"
               />

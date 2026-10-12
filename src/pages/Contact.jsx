@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import PageTransition from '../components/PageTransition';
+import { siteConfig } from '../config/siteConfig';
 
 export default function Contact() {
   return (
@@ -29,15 +30,21 @@ export default function Contact() {
             <div className="mt-12 space-y-6">
               <div>
                 <h3 className="text-gold-500 font-display uppercase tracking-widest text-sm mb-1">Location</h3>
-                <p className="text-white/80 font-light text-sm">123 Culinary District, Nadia</p>
+                <p className="text-white/80 font-light text-sm">
+                  {siteConfig.contact.address?.displayShort || siteConfig.contact.address?.full}
+                </p>
               </div>
               <div>
                 <h3 className="text-gold-500 font-display uppercase tracking-widest text-sm mb-1">Hours</h3>
-                <p className="text-white/80 font-light text-sm">Mon - Sun: 12:00 PM - 11:00 PM</p>
+                <p className="text-white/80 font-light text-sm">
+                  {siteConfig.contact.hours?.regular}
+                </p>
               </div>
               <div>
                 <h3 className="text-gold-500 font-display uppercase tracking-widest text-sm mb-1">Direct Line</h3>
-                <p className="text-white/80 font-light text-sm">+91 98765 43210</p>
+                <p className="text-white/80 font-light text-sm">
+                  {siteConfig.contact.phone}
+                </p>
               </div>
             </div>
           </motion.div>

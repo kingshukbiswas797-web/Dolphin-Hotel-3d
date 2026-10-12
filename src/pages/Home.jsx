@@ -3,29 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { Star, ChevronDown } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
-
-const signatureDishes = [
-  {
-    title: "Dollphin Special MURG",
-    desc: "A bold, heavily spiced centerpiece dish commanding absolute attention.",
-    img: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=600"
-  },
-  {
-    title: "Hilsa Sorse",
-    desc: "Aggressive mustard notes cutting through rich, slow-cooked river fish.",
-    img: "/assets/hilsa_sorse.jpg"
-  },
-  {
-    title: "Mutton Kadhai",
-    desc: "Robust flavors cooked in a traditional wok with fiery coastal spices.",
-    img: "/assets/mutton_kadhai.jpg"
-  },
-  {
-    title: "Prawn Malai Curry",
-    desc: "A luxurious take on coastal richness. Massive flavors, zero apologies.",
-    img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&q=80&w=600"
-  }
-];
+import { siteConfig } from '../config/siteConfig';
 
 const SPOTLIGHT_R = 260;
 
@@ -134,18 +112,11 @@ export default function Home() {
     };
   }, []);
 
-  const reviews = [
-    { text: "A breathtaking experience. The spices tell a story that goes back centuries.", name: "Rahul S.", date: "August 2026" },
-    { text: "Easily the most stunning dining environment in Nadia.", name: "Priya M.", date: "July 2026" },
-    { text: "Every plate is a masterpiece of aggressive flavors.", name: "Amit B.", date: "July 2026" }
-  ];
+  const signatureDishes = siteConfig.signatureDishes || [];
+  const reviews = siteConfig.reviews || [];
 
   return (
     <PageTransition>
-      {/* 
-        Removed all snap-y classes and hidden overflow so mobile scrolls beautifully. 
-        No data-lenis-prevent needed anymore because there's no internal scroll box. 
-      */}
       <div className="w-full bg-black font-sans relative">
         
         {/* HERO SECTION */}
@@ -154,7 +125,7 @@ export default function Home() {
           {/* Base Image */}
           <div 
             className="absolute inset-0 bg-center bg-cover bg-no-repeat z-10 hero-zoom brightness-[0.6] md:brightness-90"
-            style={{ backgroundImage: 'url(/assets/interior_1.jpg)' }}
+            style={{ backgroundImage: `url(${siteConfig.visuals?.heroImage || '/assets/interior_1.jpg'})` }}
           />
 
           {/* Reveal Layer (Hidden on mobile for performance and clarity) */}
@@ -176,7 +147,7 @@ export default function Home() {
                 transition={{ duration: 2.5, ease: "easeOut", delay: 0.5 }}
                 className="block font-script text-7xl md:text-9xl text-gold-500 drop-shadow-2xl mb-4"
               >
-                Dolphin
+                {siteConfig.brand.heroPrimary}
               </motion.span>
               <motion.span 
                 initial={{ opacity: 0, letterSpacing: '0em', y: 20 }}
@@ -184,7 +155,7 @@ export default function Home() {
                 transition={{ duration: 2, ease: "easeOut", delay: 1.5 }}
                 className="block font-sans font-black text-4xl md:text-6xl uppercase drop-shadow-2xl text-white"
               >
-                Hotel
+                {siteConfig.brand.heroSecondary}
               </motion.span>
             </h1>
             
@@ -194,7 +165,7 @@ export default function Home() {
               transition={{ duration: 2, delay: 2.5 }}
               className="md:hidden text-white/80 font-sans text-sm mt-8 max-w-[280px] leading-relaxed text-center"
             >
-              Culinary excellence blending traditional Indian heritage with deep coastal flavors.
+              {siteConfig.brand.heroDescription}
             </motion.p>
 
             <Link 
@@ -209,12 +180,12 @@ export default function Home() {
           {/* Desktop-only corner text */}
           <div className="hidden md:block absolute bottom-24 left-16 max-w-[320px] z-50 hero-anim hero-fade" style={{ animationDelay: '3.2s' }}>
             <p className="text-sm text-white/90 leading-relaxed font-sans uppercase tracking-widest border-l border-gold-500 pl-6 drop-shadow-md">
-              Every ingredient is carefully sourced, blending traditional Indian heritage with classical culinary techniques.
+              Every ingredient is carefully sourced, blending traditional heritage with classical culinary techniques.
             </p>
           </div>
           <div className="hidden md:flex absolute bottom-24 right-16 max-w-[340px] flex-col items-start gap-6 z-50 hero-anim hero-fade" style={{ animationDelay: '3.4s' }}>
             <p className="text-sm text-white/90 leading-relaxed font-sans drop-shadow-md">
-              Our interactive menus let you peel back the layers of flavor to trace how spices, history, and deep time combine to shape every dish we serve.
+              Our interactive menus let you trace how artisanal spices and culinary craftsmanship combine to shape every dish we serve.
             </p>
           </div>
 
@@ -248,12 +219,18 @@ export default function Home() {
               viewport={{ once: true }}
               className="order-2 md:order-1 flex flex-col justify-center text-center md:text-left"
             >
-              <span className="text-gold-500 font-sans tracking-[0.3em] uppercase text-[10px] md:text-xs font-bold mb-4">Our Legacy</span>
+              <span className="text-gold-500 font-sans tracking-[0.3em] uppercase text-[10px] md:text-xs font-bold mb-4">
+                {siteConfig.brand.philosophy?.eyebrow || 'Our Legacy'}
+              </span>
               <h2 className="text-3xl md:text-6xl font-display font-light text-white leading-[1.2] mb-6 md:mb-10">
-                Culinary excellence <br className="hidden md:block"/> <span className="text-gold-500 italic font-normal">is not polite.</span>
+                {siteConfig.brand.philosophy?.title || 'Culinary excellence'} <br className="hidden md:block"/>{' '}
+                <span className="text-gold-500 italic font-normal">
+                  {siteConfig.brand.philosophy?.titleHighlight || 'is not polite.'}
+                </span>
               </h2>
               <p className="text-sm md:text-lg text-white/60 font-sans font-light leading-relaxed max-w-sm md:max-w-md mx-auto md:mx-0">
-                It is a bold statement of flavor, history, and aggression. We don't just serve food; we serve centuries of perfected coastal and traditional Indian recipes, crafted to leave an unforgettable mark on your palate.
+                {siteConfig.brand.philosophy?.description ||
+                  "It is a bold statement of flavor, history, and passion. We craft perfected recipes to leave an unforgettable mark on your palate."}
               </p>
             </motion.div>
           </div>

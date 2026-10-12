@@ -10,6 +10,7 @@ import Menu from './pages/Menu';
 import Gallery from './pages/Gallery';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import { siteConfig } from './config/siteConfig';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -27,7 +28,7 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(siteConfig.visuals.enableSplash);
 
   useEffect(() => {
     const lenis = new Lenis({
@@ -55,7 +56,9 @@ function App() {
     <Router>
       <div className="relative min-h-screen text-white overflow-x-hidden bg-black">
         <LayoutGroup>
-          {showSplash && <CurtainSplash onComplete={() => setShowSplash(false)} />}
+          {showSplash && siteConfig.visuals.enableSplash && (
+            <CurtainSplash onComplete={() => setShowSplash(false)} />
+          )}
           
           <div className="relative z-10 flex flex-col min-h-screen">
             <Navbar />
@@ -66,14 +69,14 @@ function App() {
 
           {/* Desktop Floating Call Button */}
           <a 
-            href="tel:+917797188188"
+            href={`tel:${siteConfig.contact.phoneRaw}`}
             className="hidden md:flex fixed bottom-6 right-6 z-[200] bg-gold-500 hover:bg-white text-black p-4 rounded-full shadow-[0_0_20px_rgba(207,164,90,0.5)] transition-all hover:scale-110 active:scale-95 group items-center gap-3 overflow-hidden"
           >
             <PhoneCall size={24} className="group-hover:animate-bounce" />
             <span className="font-bold tracking-widest uppercase text-sm pr-2">Call Now</span>
           </a>
 
-          {/* Mobile Bottom Navigation Bar (Stolen from friend's site!) */}
+          {/* Mobile Bottom Navigation Bar */}
           <div className="md:hidden fixed bottom-0 w-full z-[150] bg-black/95 backdrop-blur-lg border-t border-gold-500/30 pb-safe pb-2 pt-2">
             <div className="flex items-center justify-around h-14 px-2">
               <a href="/menu" className="flex flex-col items-center justify-center w-full h-full text-[10px] uppercase tracking-wider text-white/70 hover:text-gold-500 transition-colors">
@@ -81,17 +84,17 @@ function App() {
                 Menu
               </a>
               <div className="w-px h-8 bg-gold-500/30"></div>
-              <a href="tel:+917797188188" className="flex flex-col items-center justify-center w-full h-full text-[10px] uppercase tracking-wider text-gold-500 transition-colors relative">
+              <a href={`tel:${siteConfig.contact.phoneRaw}`} className="flex flex-col items-center justify-center w-full h-full text-[10px] uppercase tracking-wider text-gold-500 transition-colors relative">
                 <PhoneCall size={20} className="mb-1 animate-pulse" />
                 Call
               </a>
               <div className="w-px h-8 bg-gold-500/30"></div>
-              <a href="https://wa.me/917797188188" target="_blank" rel="noreferrer" className="flex flex-col items-center justify-center w-full h-full text-[10px] uppercase tracking-wider text-white/70 hover:text-green-500 transition-colors">
+              <a href={`https://wa.me/${siteConfig.contact.whatsappRaw}`} target="_blank" rel="noreferrer" className="flex flex-col items-center justify-center w-full h-full text-[10px] uppercase tracking-wider text-white/70 hover:text-green-500 transition-colors">
                 <MessageCircle size={20} className="mb-1" />
                 WA
               </a>
               <div className="w-px h-8 bg-gold-500/30"></div>
-              <a href="https://maps.google.com/?q=Dolphin+Hotel+Nadia" target="_blank" rel="noreferrer" className="flex flex-col items-center justify-center w-full h-full text-[10px] uppercase tracking-wider text-white/70 hover:text-gold-500 transition-colors">
+              <a href={siteConfig.contact.mapsUrl} target="_blank" rel="noreferrer" className="flex flex-col items-center justify-center w-full h-full text-[10px] uppercase tracking-wider text-white/70 hover:text-gold-500 transition-colors">
                 <MapPin size={20} className="mb-1" />
                 Find Us
               </a>

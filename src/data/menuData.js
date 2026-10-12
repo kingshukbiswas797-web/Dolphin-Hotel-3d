@@ -60,7 +60,7 @@ export const menuData = [
       { name: "Handi Chicken (Half)", price: 230 },
       { name: "Chicken Maharani", price: 350 },
       { name: "Chicken Hyderabadi", price: 320 },
-      { name: "Dollphin Special Murg", price: 750 }
+      { name: "Chef's Special Murg", price: 750 }
     ]
   },
   {
