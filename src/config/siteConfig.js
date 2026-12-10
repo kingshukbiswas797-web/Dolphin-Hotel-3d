@@ -37,7 +37,7 @@ export const siteConfig = {
     // When true, the split-curtain + centered text reveal plays on initial load; when false, bypasses immediately
     enableSplash: true,
     themeColor: "#cfa45a",
-    heroImage: "/assets/interior_1.jpg",
+    heroImage: "/assets/hero-interior.jpg",
     aboutImage: "/assets/interior_1.jpg"
   },
 

@@ -125,7 +125,7 @@ export default function Home() {
           {/* Base Image */}
           <div 
             className="absolute inset-0 bg-center bg-cover bg-no-repeat z-10 hero-zoom brightness-[0.6] md:brightness-90"
-            style={{ backgroundImage: `url(${siteConfig.visuals?.heroImage || '/assets/interior_1.jpg'})` }}
+            style={{ backgroundImage: `url(${siteConfig.visuals?.heroImage || '/assets/hero-interior.jpg'})` }}
           />
 
           {/* Reveal Layer (Hidden on mobile for performance and clarity) */}
@@ -137,6 +137,13 @@ export default function Home() {
 
           {/* Gradient overlay to ensure text pops on mobile */}
           <div className="absolute inset-0 z-40 bg-gradient-to-t from-black via-black/40 to-black/60 md:bg-gradient-to-b md:from-black/60 md:via-transparent md:to-black/80 pointer-events-none"></div>
+
+          {/* Hero Sticker */}
+          <img
+            src="/assets/hero-sticker.png"
+            alt="Hero sticker"
+            className="absolute bottom-20 left-4 w-24 sm:w-28 md:bottom-3 md:left-4 md:w-20 z-[45] pointer-events-none select-none object-contain drop-shadow-xl"
+          />
 
           {/* Heading */}
           <div className="relative z-50 flex flex-col items-center text-center px-4 mt-16 md:mt-0">
